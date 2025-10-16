@@ -1,0 +1,235 @@
+/* Dear Acne - Custom Pink Theme Stylesheet */
+/* Add this to your Anvil app: Design!’ Theme ’ Custom CSS */
+
+/* ============================================
+COLOR PALETTE
+============================================ */
+:root {
+  --primary-light-pink: #FFE5EC;
+  --secondary-peachy: #FFB3BA;
+  --contrast-peach: #FF8FA3;
+  --text-dark: #4A4A4A;
+  --success-pink: #FFC9C9;
+  --white: #FFFFFF;
+}
+
+/* ============================================
+GLOBAL STYLES
+============================================ */
+body {
+  background-color: var(--primary-light-pink);
+  color: var(--text-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============================================
+FORM CONTAINERS
+============================================ */
+.anvil-container {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(255, 143, 163, 0.2);
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+/* ============================================
+HEADERS & TEXT
+============================================ */
+.welcome-header {
+  color: var(--contrast-peach);
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subheader {
+  color: var(--text-dark);
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 25px;
+  opacity: 0.85;
+}
+
+.section-label {
+  color: var(--contrast-peach);
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 8px;
+  margin-top: 15px;
+}
+
+/* ============================================
+BUTTONS
+============================================ */
+.btn-primary-pink {
+  background-color: var(--secondary-peachy) !important;
+  color: var(--text-dark) !important;
+  border: none !important;
+  padding: 12px 30px !important;
+  border-radius: 25px !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(255, 143, 163, 0.3);
+}
+
+.btn-primary-pink:hover {
+  background-color: var(--contrast-peach) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 143, 163, 0.4);
+}
+
+.btn-secondary-pink {
+  background-color: var(--white) !important;
+  color: var(--contrast-peach) !important;
+  border: 2px solid var(--secondary-peachy) !important;
+  padding: 10px 25px !important;
+  border-radius: 25px !important;
+  font-weight: 500 !important;
+  font-size: 15px !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary-pink:hover {
+  background-color: var(--primary-light-pink) !important;
+  border-color: var(--contrast-peach) !important;
+}
+
+/* ============================================
+INPUT FIELDS & DROPDOWNS
+============================================ */
+.anvil-component.anvil-textbox,
+.anvil-component.anvil-dropdown,
+.anvil-component.anvil-textarea {
+  border: 2px solid var(--secondary-peachy) !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+  background-color: var(--white);
+  color: var(--text-dark);
+  transition: border-color 0.3s ease;
+}
+
+.anvil-component.anvil-textbox:focus,
+.anvil-component.anvil-dropdown:focus,
+.anvil-component.anvil-textarea:focus {
+  border-color: var(--contrast-peach) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 143, 163, 0.1);
+}
+
+/* ============================================
+RADIO BUTTONS (for mood selection)
+============================================ */
+.anvil-component.anvil-radiobutton {
+  margin: 10px 0;
+  padding: 12px;
+  background-color: var(--primary-light-pink);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.anvil-component.anvil-radiobutton:hover {
+  background-color: var(--secondary-peachy);
+  opacity: 0.8;
+}
+
+/* ============================================
+DATA GRID (for dashboard)
+============================================ */
+.anvil-component.anvil-data-grid {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--secondary-peachy);
+}
+
+.anvil-data-grid-header {
+  background-color: var(--secondary-peachy) !important;
+  color: var(--text-dark) !important;
+  font-weight: 600;
+}
+
+.anvil-data-grid-row:nth-child(even) {
+  background-color: var(--primary-light-pink);
+}
+
+.anvil-data-grid-row:hover {
+  background-color: var(--success-pink);
+}
+
+/* ============================================
+NOTIFICATIONS
+============================================ */
+.notification-success {
+  background-color: var(--success-pink) !important;
+  color: var(--text-dark) !important;
+  border-left: 4px solid var(--contrast-peach) !important;
+  border-radius: 8px;
+  padding: 15px;
+  font-weight: 500;
+}
+
+/* ============================================
+CARDS & PANELS
+============================================ */
+.stat-card {
+  background-color: var(--primary-light-pink);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px 0;
+  border-left: 5px solid var(--contrast-peach);
+  box-shadow: 0 2px 4px rgba(255, 143, 163, 0.15);
+}
+
+.stat-card-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--contrast-peach);
+  margin-bottom: 5px;
+}
+
+.stat-card-label {
+  font-size: 14px;
+  color: var(--text-dark);
+  opacity: 0.8;
+}
+
+/* ============================================
+SPACERS
+============================================ */
+.spacer-small {
+  height: 15px;
+}
+
+.spacer-medium {
+  height: 30px;
+}
+
+.spacer-large {
+  height: 50px;
+}
+
+/* ============================================
+RESPONSIVE ADJUSTMENTS
+============================================ */
+@media (max-width: 768px) {
+  .anvil-container {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .welcome-header {
+    font-size: 24px;
+  }
+
+  .btn-primary-pink,
+  .btn-secondary-pink {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
+
