@@ -21,7 +21,7 @@ components:
     - {code: 'self.item[''`HistoryRowTemplate`]', property: item_template, writeback: false}
     layout_properties: {grid_position: 'WXOMVQ,SVJIVQ'}
     name: repeating_panel_entries
-    properties: {item_template: MainForm1.EntryForm.DashboardForm.HistoryForm.HistoryRowTemplate}
+    properties: {item_template: MainForm.EntryForm.DashboardForm.HistoryForm.HistoryRowTemplate}
     type: RepeatingPanel
   - layout_properties: {grid_position: 'AYRKHJ,JTYMMN'}
     name: button_back
