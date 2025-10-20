@@ -44,8 +44,8 @@ db_schema:
     server: full
     title: Users
 dependencies: []
-name: M3 App 3
-package_name: M3_App_3
+name: 'Dear Acne Prototype '
+package_name: Dear_Acne_Prototype_
 renamed: true
 runtime_options:
   client_version: '3'

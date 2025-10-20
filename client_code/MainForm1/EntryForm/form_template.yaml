@@ -10,7 +10,8 @@ components:
     properties: {}
     type: FlowPanel
   - components:
-    - layout_properties: {}
+    - event_bindings: {change: date_picker_entry_change}
+      layout_properties: {}
       name: date_picker_entry
       properties: {placeholder: Select date}
       type: DatePicker
@@ -50,11 +51,19 @@ components:
     name: text_area_notes
     properties: {placeholder: Additional observations...}
     type: TextBox
+  - data_bindings:
+    - {code: 'self.item[''primary-color'']', property: role, writeback: false}
+    event_bindings: {click: button_submit_click}
+    layout_properties: {grid_position: 'YWHCHH,QJJNMX'}
+    name: button_submit
+    properties: {role: outlined-button, text: Save Entry}
+    type: Button
   - layout_properties: {grid_position: 'HHUBAI,KPTJKL'}
     name: label_status
     properties: {}
     type: Label
-  - layout_properties: {grid_position: 'KNZSQX,HLLKPM'}
+  - event_bindings: {tick: timer_clear_tick}
+    layout_properties: {grid_position: 'KNZSQX,HLLKPM'}
     name: timer_clear
     properties: {interval: 0}
     type: Timer
@@ -76,9 +85,15 @@ components:
   properties: {bold: true, font_size: 26, text: Daily Entry, underline: true}
   type: Label
 - components:
-  - layout_properties: {grid_position: 'HOAAQL,IOCKOC'}
+  - event_bindings: {click: button_back_click}
+    layout_properties: {grid_position: 'HOAAQL,IOCKOC'}
     name: button_back
-    properties: {text: button_1}
+    properties: {text: ← Back}
+    type: Button
+  - event_bindings: {click: button_dashboard_click}
+    layout_properties: {grid_position: 'WMYYZI,ORFRUW'}
+    name: button_dashboard
+    properties: {text: Dashboard}
     type: Button
   layout_properties: {slot: left-nav}
   name: column_panel_1
