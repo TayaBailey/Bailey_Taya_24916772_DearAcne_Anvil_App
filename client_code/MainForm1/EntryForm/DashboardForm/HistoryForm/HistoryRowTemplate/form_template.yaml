@@ -1,4 +1,36 @@
-components: []
+components:
+- layout_properties: {grid_position: 'TUARGF,CVBMXU'}
+  name: label_date
+  properties: {bold: true}
+  type: Label
+- layout_properties: {grid_position: 'CXMZBA,XSEUZO'}
+  name: label_skin
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'XCZQIK,JGHTDA'}
+  name: label_mood
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'HZIORV,XDUMEI'}
+  name: label_triggers
+  properties: {}
+  type: Label
+- layout_properties: {grid_position: 'WREXDW,IBXCSF'}
+  name: label_notes
+  properties: {}
+  type: Label
+- event_bindings: {click: button_edit_click}
+  layout_properties: {grid_position: 'PMDUPZ,SNLPVU'}
+  name: button_edit
+  properties: {text: Edit}
+  type: Button
+- data_bindings:
+  - {code: 'self.item[''secondary-color'']', property: role, writeback: false}
+  event_bindings: {click: button_delete_click}
+  layout_properties: {grid_position: 'BZMBPE,ZFWHHA'}
+  name: button_delete
+  properties: {text: Delete}
+  type: Button
 container:
   data_bindings: []
   type: ColumnPanel
