@@ -1,0 +1,7 @@
+components: []
+container:
+  data_bindings: []
+  type: ColumnPanel
+custom_component: true
+is_package: true
+properties: []
