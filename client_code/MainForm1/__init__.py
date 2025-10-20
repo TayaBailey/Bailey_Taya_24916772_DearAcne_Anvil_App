@@ -1,0 +1,45 @@
+from ._anvil_designer import MainFormTemplate
+from anvil import *
+import anvil.server
+import anvil.users
+
+class MainForm(MainFormTemplate):
+  def __init__(self, **properties):
+    self.init_components(**properties)
+    self.user = anvil.users.get_user()
+    self.update_ui()
+
+  def update_ui(self):
+    if self.user:
+      self.label_welcome.text = "Welcome back!"
+      self.button_login.visible = False
+      self.button_logout.visible = True
+      self.button_dashboard.visible = True
+      self.button_new_entry.visible = True
+      self.button_history.visible = True
+    else:
+      self.label_welcome.text = "Welcome to Dear Acne - Your Skin & Mood Tracker"
+      self.button_login.visible = True
+      self.button_logout.visible = False
+      self.button_dashboard.visible = False
+      self.button_new_entry.visible = False
+      self.button_history.visible = False
+
+  def button_login_click(self, **event_args):
+    anvil.users.login_with_form()
+    self.user = anvil.users.get_user()
+    self.update_ui()
+
+  def button_logout_click(self, **event_args):
+    anvil.users.logout()
+    self.user = None
+    self.update_ui()
+
+  def button_dashboard_click(self, **event_args):
+    open_form('DashboardForm')
+
+  def button_new_entry_click(self, **event_args):
+    open_form('EntryForm')
+
+  def button_history_click(self, **event_args):
+    open_form('HistoryForm')

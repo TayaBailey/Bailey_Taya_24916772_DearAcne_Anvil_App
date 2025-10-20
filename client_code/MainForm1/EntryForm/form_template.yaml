@@ -1,0 +1,90 @@
+components:
+- components:
+  - components:
+    - layout_properties: {}
+      name: label_3
+      properties: {bold: true, text: 'Date:'}
+      type: Label
+    layout_properties: {grid_position: 'IEWDVH,CMIKUY'}
+    name: flow_panel_1
+    properties: {}
+    type: FlowPanel
+  - components:
+    - layout_properties: {}
+      name: date_picker_entry
+      properties: {placeholder: Select date}
+      type: DatePicker
+    layout_properties: {grid_position: 'RFISEY,GCALVD'}
+    name: flow_panel_2
+    properties: {}
+    type: FlowPanel
+  - layout_properties: {grid_position: 'NZPNMW,NMGXEJ'}
+    name: label_4
+    properties: {bold: true, text: 'Skin Condition:'}
+    type: Label
+  - layout_properties: {grid_position: 'JMQFHN,HSYKBS'}
+    name: drop_down_skin
+    properties: {include_placeholder: true, placeholder: Select condition}
+    type: DropDown
+  - layout_properties: {grid_position: 'KPNXKG,ANZGHC'}
+    name: label_5
+    properties: {bold: true, text: 'Mood:'}
+    type: Label
+  - layout_properties: {grid_position: 'CKFNPP,QNISAI'}
+    name: drop_down_mood
+    properties: {include_placeholder: true, placeholder: Select mood}
+    type: DropDown
+  - layout_properties: {grid_position: 'JKQDRQ,UVWPDS'}
+    name: label_6
+    properties: {bold: true, text: 'Triggers :'}
+    type: Label
+  - layout_properties: {grid_position: 'NXYBPT,EBXJPO'}
+    name: text_box_triggers
+    properties: {include_placeholder: true, placeholder: 'e.g., dairy, stress, alcohol'}
+    type: DropDown
+  - layout_properties: {grid_position: 'ZIISDD,GMMOQX'}
+    name: label_7
+    properties: {bold: true, text: 'Notes:'}
+    type: Label
+  - layout_properties: {grid_position: 'QHKGTS,OJITVZ'}
+    name: text_area_notes
+    properties: {placeholder: Additional observations...}
+    type: TextBox
+  - layout_properties: {grid_position: 'HHUBAI,KPTJKL'}
+    name: label_status
+    properties: {}
+    type: Label
+  - layout_properties: {grid_position: 'KNZSQX,HLLKPM'}
+    name: timer_clear
+    properties: {interval: 0}
+    type: Timer
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {}
+  type: ColumnPanel
+- components:
+  - layout_properties: {}
+    name: label_2
+    properties: {align: center, bold: true, font_size: 45, italic: true, role: title, text: 'DEAR ACNE ', underline: false}
+    type: Label
+  layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+- layout_properties: {slot: title}
+  name: label_1
+  properties: {bold: true, font_size: 26, text: Daily Entry, underline: true}
+  type: Label
+- components:
+  - layout_properties: {grid_position: 'HOAAQL,IOCKOC'}
+    name: button_back
+    properties: {text: button_1}
+    type: Button
+  layout_properties: {slot: left-nav}
+  name: column_panel_1
+  properties: {visible: true, wrap_on: never}
+  type: ColumnPanel
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true
