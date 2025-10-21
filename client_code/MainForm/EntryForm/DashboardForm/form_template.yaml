@@ -66,6 +66,6 @@ components:
   properties: {bold: true, font_size: 26, text: My Dashboard, underline: true}
   type: Label
 container:
-  properties: {html: '@theme:standard-page.html'}
+  properties: {html: ''}
   type: HtmlTemplate
 is_package: true

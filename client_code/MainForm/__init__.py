@@ -36,10 +36,10 @@ class MainForm(MainFormTemplate):
     self.update_ui()
 
   def button_dashboard_click(self, **event_args):
-    open_form('DashboardForm')
+    open_form('DashboardForm')  # ← String, not import!
 
   def button_new_entry_click(self, **event_args):
-    open_form('EntryForm')
+    open_form('EntryForm')  # ← String, not import!
 
   def button_history_click(self, **event_args):
-    open_form('HistoryForm')
+    open_form('HistoryForm')  # ← String, not import!
