@@ -49,4 +49,8 @@ container:
   - {code: 'self.item[''primary-color'']', property: role, writeback: false}
   properties: {html: '@theme:standard-page.html', role: null}
   type: HtmlTemplate
+custom_component: true
+custom_component_container: true
+events: []
 is_package: true
+properties: []

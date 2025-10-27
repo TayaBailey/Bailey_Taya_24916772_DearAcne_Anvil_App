@@ -3,6 +3,7 @@ from anvil import *
 import anvil.server
 import anvil.users
 
+
 class MainForm(MainFormTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
@@ -36,10 +37,14 @@ class MainForm(MainFormTemplate):
     self.update_ui()
 
   def button_dashboard_click(self, **event_args):
-    open_form('DashboardForm')  # ← String, not import!
+    # Import only when needed (lazy import)
+    from .DashboardForm import DashboardForm
+    open_form(DashboardForm())
 
   def button_new_entry_click(self, **event_args):
-    open_form('EntryForm')  # ← String, not import!
+    from .EntryForm import EntryForm
+    open_form(EntryForm())
 
   def button_history_click(self, **event_args):
-    open_form('HistoryForm')  # ← String, not import!
+    from .HistoryForm import HistoryForm
+    open_form(HistoryForm())

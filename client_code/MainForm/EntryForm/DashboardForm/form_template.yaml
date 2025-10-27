@@ -68,4 +68,7 @@ components:
 container:
   properties: {html: ''}
   type: HtmlTemplate
+custom_component: true
+custom_component_container: true
 is_package: true
+toolbox_item: {title: DashboardForm}
