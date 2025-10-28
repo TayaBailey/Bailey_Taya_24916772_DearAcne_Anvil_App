@@ -3,7 +3,12 @@ components:
   name: content_panel
   properties: {}
   type: ColumnPanel
-- layout_properties: {slot: nav-right}
+- components:
+  - layout_properties: {}
+    name: label_1
+    properties: {bold: true, font_size: 55, italic: true, text: MY DASHBOARD}
+    type: Label
+  layout_properties: {slot: nav-right}
   name: navbar_links
   properties: {}
   type: FlowPanel
@@ -17,13 +22,17 @@ components:
     properties: {text: History}
     type: Button
   - layout_properties: {grid_position: 'ERAFMM,HBNDIE'}
-    name: button_2
-    properties: {align: left, enabled: true, text: button_2, visible: true}
+    name: button_home
+    properties: {align: center, enabled: true, text: HOME, visible: true}
     type: Button
   layout_properties: {slot: left-nav}
   name: column_panel_1
   properties: {}
   type: ColumnPanel
+- layout_properties: {slot: title}
+  name: label_2
+  properties: {bold: true, font_size: 30, text: Dear Acne, underline: false}
+  type: Label
 container:
   properties: {html: '@theme:standard-page.html'}
   type: HtmlTemplate
