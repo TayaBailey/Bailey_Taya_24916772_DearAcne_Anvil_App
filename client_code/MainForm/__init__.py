@@ -3,6 +3,11 @@ from anvil import *
 import anvil.server
 import anvil.users
 
+# Try importing at the top of the file
+import DashboardForm
+import EntryForm  
+import HistoryForm
+
 class MainForm(MainFormTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
@@ -36,18 +41,16 @@ class MainForm(MainFormTemplate):
     self.update_ui()
 
   def button_dashboard_click(self, **event_args):
-    """Called when the Dashboard button is clicked"""
-    from DashboardForm import DashboardForm
     self.content_panel.clear()
-    self.content_panel.add_component(DashboardForm())
+    self.content_panel.add_component(DashboardForm.DashboardForm())
 
   def button_new_entry_click(self, **event_args):
-    from EntryForm import EntryForm
     self.content_panel.clear()
-    self.content_panel.add_component(EntryForm())
+    self.content_panel.add_component(EntryForm.EntryForm())
 
   def button_history_click(self, **event_args):
-    """Called when the History button is clicked"""
-    from HistoryForm import HistoryForm
     self.content_panel.clear()
-    self.content_panel.add_component(HistoryForm())
+    self.content_panel.add_component(HistoryForm.HistoryForm())
+
+
+    
