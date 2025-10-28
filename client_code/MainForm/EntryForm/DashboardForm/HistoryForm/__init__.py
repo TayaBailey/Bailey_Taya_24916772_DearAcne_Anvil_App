@@ -1,46 +1,28 @@
 from ._anvil_designer import HistoryFormTemplate
 from anvil import *
-import anvil.google.auth, anvil.google.drive
-from anvil.google.drive import app_files
-import anvil.server
-import anvil.users
 
 class HistoryForm(HistoryFormTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
+    # Initialize any components here
 
-    if not anvil.users.get_user():
-      open_form('MainForm')
-      return
+  def button_dashboard_click(self, **event_args):
+    """Return to Dashboard"""
+    main_form = get_open_form()
+    main_form.content_panel.clear()
+    main_form.content_panel.add_component(DashboardForm())
 
-    self.current_period = 30
-    self.load_history()
+  def button_new_entry_click(self, **event_args):
+    """Go to new entry"""
+    main_form = get_open_form()
+    main_form.content_panel.clear()
+    main_form.content_panel.add_component(EntryForm())
 
-  def load_history(self):
-    self.label_loading.visible = True
-    entries = anvil.server.call('get_user_entries', self.current_period)
-    self.repeating_panel_entries.items = entries
+  def button_home_click(self, **event_args):
+    """Return to home - clear content"""
+    main_form = get_open_form()
+    main_form.content_panel.clear()
 
-    if not entries:
-      self.label_no_entries.visible = True
-    else:
-      self.label_no_entries.visible = False
-
-    self.label_loading.visible = False
-
-  def drop_down_period_change(self, **event_args):
-    period_map = {
-      'Last 7 days': 7,
-      'Last 30 days': 30,
-      'Last 90 days': 90,
-      'All entries': 365
-    }
-    self.current_period = period_map.get(self.drop_down_period.selected_value, 30)
-    self.load_history()
-
-  def button_back_click(self, **event_args):
-    open_form('MainForm')
-
-  def drop_down_1_change(self, **event_args):
-    """This method is called when an item is selected"""
-    pass
+# Import after class
+from DashboardForm import DashboardForm
+from EntryForm import EntryForm

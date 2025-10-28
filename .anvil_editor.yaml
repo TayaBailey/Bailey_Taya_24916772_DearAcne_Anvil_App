@@ -9,6 +9,7 @@ unique_ids:
     MainForm.EntryForm.DashboardForm: '1760947548940782766679398.7125'
     MainForm.EntryForm.DashboardForm.HistoryForm: '1760948431488638589911127.296'
     MainForm.EntryForm.DashboardForm.HistoryForm.HistoryRowTemplate: '1760948658795164636060097.23007'
+    MainForm.EntryForm.DashboardForm.ItemTemplate1: '1761608845079924772886649.3617'
   modules: {}
   scripts: {}
   server_modules:
