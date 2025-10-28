@@ -4,7 +4,7 @@ from anvil import *
 class EntryForm(EntryFormTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
-    # Set dropdown options if you have them
+    # populate dropdowns for skin condition and mood 
     if hasattr(self, 'drop_down_skin'):
       self.drop_down_skin.items = ['Clear', 'Mild', 'Moderate', 'Severe']
     if hasattr(self, 'drop_down_mood'):
