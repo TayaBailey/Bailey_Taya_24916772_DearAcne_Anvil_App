@@ -8,12 +8,14 @@ class HistoryForm(HistoryFormTemplate):
 
   def button_dashboard_click(self, **event_args):
     """Return to Dashboard"""
+    from DashboardForm import DashboardForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(DashboardForm())
 
   def button_new_entry_click(self, **event_args):
     """Go to new entry"""
+    from EntryForm import EntryForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(EntryForm())
@@ -22,7 +24,3 @@ class HistoryForm(HistoryFormTemplate):
     """Return to home - clear content"""
     main_form = get_open_form()
     main_form.content_panel.clear()
-
-# Import after class
-from DashboardForm import DashboardForm
-from EntryForm import EntryForm

@@ -12,24 +12,28 @@ class EntryForm(EntryFormTemplate):
   def button_submit_click(self, **event_args):
     """Simulate submitting entry"""
     alert("Entry saved (demo).")
+    from DashboardForm import DashboardForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(DashboardForm())
 
   def button_cancel_click(self, **event_args):
     """Cancel entry and return to Dashboard"""
+    from DashboardForm import DashboardForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(DashboardForm())
 
   def button_history_click(self, **event_args):
     """View History"""
+    from HistoryForm import HistoryForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(HistoryForm())
 
   def button_dashboard_click(self, **event_args):
     """Return to Dashboard"""
+    from DashboardForm import DashboardForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(DashboardForm())
@@ -38,7 +42,3 @@ class EntryForm(EntryFormTemplate):
     """This method is called when the button is clicked"""
     main_form = get_open_form()
     main_form.content_panel.clear()
-
-# Import after class
-from DashboardForm import DashboardForm
-from HistoryForm import HistoryForm

@@ -11,12 +11,14 @@ class DashboardForm(DashboardFormTemplate):
   # ===== Navigation Buttons =====
   def button_new_entry_click(self, **event_args):
     """Go to Entry form"""
+    from EntryForm import EntryForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(EntryForm())
 
   def button_history_click(self, **event_args):
     """Go to History form"""
+    from HistoryForm import HistoryForm
     main_form = get_open_form()
     main_form.content_panel.clear()
     main_form.content_panel.add_component(HistoryForm())
@@ -33,7 +35,3 @@ class DashboardForm(DashboardFormTemplate):
   def plot_mood_click(self, points, **event_args):
     """This method is called when a data point on mood plot is clicked."""
     pass
-
-# Import after class
-from EntryForm import EntryForm
-from HistoryForm import HistoryForm
