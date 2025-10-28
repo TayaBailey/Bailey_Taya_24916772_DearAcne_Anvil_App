@@ -4,8 +4,9 @@ from anvil import *
 class DashboardForm(DashboardFormTemplate):
   def __init__(self, **properties):
     self.init_components(**properties)
-    # Initialize the plot after init_components
+    # Initialize both plots after init_components
     self.plot_skin.data = []
+    self.plot_mood.data = []
 
   def button_new_entry_click(self, **event_args):
     open_form('EntryForm')
@@ -15,3 +16,7 @@ class DashboardForm(DashboardFormTemplate):
 
   def button_home_click(self, **event_args):
     open_form('MainForm')
+
+  def button_1_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    pass

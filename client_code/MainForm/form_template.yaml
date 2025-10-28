@@ -1,16 +1,26 @@
 components:
-- layout_properties: {slot: default}
+- components:
+  - layout_properties: {full_width_row: false, grid_position: 'XBTAIP,HSNKDX'}
+    name: image_1
+    properties: {display_mode: shrink_to_fit, height: 470.2890625, horizontal_align: right, source: _/theme/2.jpg, vertical_align: bottom, visible: true}
+    type: Image
+  layout_properties: {slot: default}
   name: content_panel
   properties: {}
   type: ColumnPanel
-- components: []
+- components:
+  - layout_properties: {}
+    name: label_1
+    properties: {align: center, bold: true, font_size: 55, italic: true, text: HOME PAGE}
+    type: Label
   layout_properties: {slot: nav-right}
   name: navbar_links
   properties: {}
   type: FlowPanel
-- layout_properties: {slot: title}
+- data_bindings: []
+  layout_properties: {slot: title}
   name: label_welcome
-  properties: {align: center, bold: true, text: Welcome to Dear Acne}
+  properties: {align: center, bold: true, italic: true, text: Welcome to Dear Acne, underline: false}
   type: Label
 - components:
   - data_bindings:

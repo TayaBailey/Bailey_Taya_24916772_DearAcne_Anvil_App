@@ -13,7 +13,7 @@ def add_skin_entry(date, skin_condition, mood, triggers, notes):
   if not user:
     raise Exception("User must be logged in")
 
-  existing = app_tables.skin_entries.get(user=user, date=date)
+  existing = app_tables.entries.get(user=user, date=date)
   if existing:
     existing.update(
       skin_condition=skin_condition,
@@ -23,7 +23,7 @@ def add_skin_entry(date, skin_condition, mood, triggers, notes):
     )
     return existing
   else:
-    return app_tables.skin_entries.add_row(
+    return app_tables.entries.add_row(
       user=user,
       date=date,
       skin_condition=skin_condition,
@@ -40,7 +40,7 @@ def get_user_entries(days=30):
     return []
 
   start_date = datetime.now().date() - timedelta(days=days)
-  entries = app_tables.skin_entries.search(
+  entries = app_tables.entries.search(
     tables.order_by("date", ascending=False),
     user=user,
     date=q.greater_than_or_equal_to(start_date)
@@ -52,12 +52,12 @@ def get_entry_by_date(date):
   user = anvil.users.get_user()
   if not user:
     return None
-  return app_tables.skin_entries.get(user=user, date=date)
+  return app_tables.entries.get(user=user, date=date)
 
 @anvil.server.callable
 def delete_entry(entry_id):
   user = anvil.users.get_user()
-  entry = app_tables.skin_entries.get_by_id(entry_id)
+  entry = app_tables.entries.get_by_id(entry_id)
   if entry and entry['user'] == user:
     entry.delete()
     return True
@@ -70,7 +70,7 @@ def get_dashboard_data(days=30):
     return None
 
   start_date = datetime.now().date() - timedelta(days=days)
-  entries = app_tables.skin_entries.search(
+  entries = app_tables.entries.search(
     tables.order_by("date", ascending=True),
     user=user,
     date=q.greater_than_or_equal_to(start_date)
@@ -79,6 +79,7 @@ def get_dashboard_data(days=30):
   dates = []
   skin_scores = []
   mood_scores = []
+
   skin_map = {"Clear": 4, "Mild": 3, "Moderate": 2, "Severe": 1}
   mood_map = {"Happy": 4, "Neutral": 3, "Stressed": 2, "Sad": 1}
 
@@ -109,7 +110,7 @@ def get_stats_summary():
   if not user:
     return None
 
-  all_entries = app_tables.skin_entries.search(user=user)
+  all_entries = app_tables.entries.search(user=user)
   total = len(all_entries)
 
   if total == 0:
@@ -122,6 +123,7 @@ def get_stats_summary():
 
   skin_counts = {}
   mood_counts = {}
+
   for entry in all_entries:
     skin = entry['skin_condition']
     mood = entry['mood']
@@ -134,7 +136,7 @@ def get_stats_summary():
   streak = 0
   current_date = datetime.now().date()
   while True:
-    entry = app_tables.skin_entries.get(user=user, date=current_date)
+    entry = app_tables.entries.get(user=user, date=current_date)
     if entry:
       streak += 1
       current_date -= timedelta(days=1)
@@ -147,3 +149,5 @@ def get_stats_summary():
     'most_common_mood': most_common_mood,
     'current_streak': streak
   }
+
+  

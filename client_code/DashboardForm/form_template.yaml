@@ -4,6 +4,10 @@ components:
     name: plot_skin
     properties: {}
     type: Plot
+  - layout_properties: {grid_position: 'NVYLGH,NIDVOZ'}
+    name: plot_mood
+    properties: {}
+    type: Plot
   layout_properties: {slot: default}
   name: content_panel
   properties: {}
@@ -18,15 +22,18 @@ components:
   properties: {}
   type: FlowPanel
 - components:
-  - layout_properties: {grid_position: 'ZQPCZL,OVULYY'}
+  - event_bindings: {click: button_new_entry_click}
+    layout_properties: {grid_position: 'ZQPCZL,OVULYY'}
     name: button_new_entry
     properties: {text: New Entry}
     type: Button
-  - layout_properties: {grid_position: 'BJAGIF,QCMVJL'}
+  - event_bindings: {click: button_1_click}
+    layout_properties: {grid_position: 'BJAGIF,QCMVJL'}
     name: button_1
     properties: {text: History}
     type: Button
-  - layout_properties: {grid_position: 'ERAFMM,HBNDIE'}
+  - event_bindings: {click: button_home_click}
+    layout_properties: {grid_position: 'ERAFMM,HBNDIE'}
     name: button_home
     properties: {align: center, enabled: true, text: HOME, visible: true}
     type: Button
