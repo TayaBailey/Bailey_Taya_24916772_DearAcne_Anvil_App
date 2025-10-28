@@ -1,76 +1,30 @@
 components:
-- components:
-  - layout_properties: {grid_position: 'TSFZQJ,VAYLUF'}
-    name: label_total_entries
-    properties: {text: 'Total Entries: 0'}
-    type: Label
-  - layout_properties: {grid_position: 'LLEHOB,QPIJTB'}
-    name: label_streak
-    properties: {text: 'Current Streak: 0 days'}
-    type: Label
-  - layout_properties: {grid_position: 'EXMRMC,JWXTQF'}
-    name: label_common_skin
-    properties: {text: 'Most Common Skin: N/A'}
-    type: Label
-  - layout_properties: {grid_position: 'IYASHP,AJSTUD'}
-    name: label_common_mood
-    properties: {text: 'Most Common Mood: N/A'}
-    type: Label
-  - data_bindings:
-    - {code: 'self.item[''7 days'', ''30 days'', ''90 days'', ''All time'']', property: items, writeback: false}
-    event_bindings: {change: drop_down_period_change}
-    layout_properties: {grid_position: 'PSAZFA,UDWCRU'}
-    name: drop_down_period
-    properties:
-      include_placeholder: false
-      items: ['[''7 days'', ''30 days'', ''90 days'', ''All time'']']
-    type: DropDown
-  - event_bindings: {click: plot_skin_click}
-    layout_properties: {grid_position: 'KDYIJX,TAHJWU'}
-    name: plot_skin
-    properties: {}
-    type: Plot
-  - event_bindings: {click: plot_mood_click}
-    layout_properties: {grid_position: 'KDYIJX,EVKYGY'}
-    name: plot_mood
-    properties: {}
-    type: Plot
-  - layout_properties: {grid_position: 'EZETFH,MFFUVV'}
-    name: label_no_data
-    properties: {align: center, text: No data yet. Add some entries!, visible: false}
-    type: Label
-  - event_bindings: {click: button_back_click}
-    layout_properties: {grid_position: 'RUVMZC,XXCTIO'}
-    name: button_back
-    properties: {align: left, text: ← Back}
-    type: Button
-  - event_bindings: {click: button_new_entry_click}
-    layout_properties: {grid_position: 'LXPKKN,YZRMRE'}
-    name: button_new_entry
-    properties: {align: right, text: New Entry}
-    type: Button
-  layout_properties: {slot: default}
+- layout_properties: {slot: default}
   name: content_panel
   properties: {}
   type: ColumnPanel
-- components:
-  - layout_properties: {}
-    name: label_2
-    properties: {text: Loading...}
-    type: Label
-  layout_properties: {slot: nav-right}
+- layout_properties: {slot: nav-right}
   name: navbar_links
   properties: {}
   type: FlowPanel
-- layout_properties: {slot: title}
-  name: label_1
-  properties: {bold: true, font_size: 26, text: My Dashboard, underline: true}
-  type: Label
+- components:
+  - layout_properties: {grid_position: 'ZQPCZL,OVULYY'}
+    name: button_new_entry
+    properties: {text: New Entry}
+    type: Button
+  - layout_properties: {grid_position: 'BJAGIF,QCMVJL'}
+    name: button_1
+    properties: {text: History}
+    type: Button
+  - layout_properties: {grid_position: 'ERAFMM,HBNDIE'}
+    name: button_2
+    properties: {align: left, enabled: true, text: button_2, visible: true}
+    type: Button
+  layout_properties: {slot: left-nav}
+  name: column_panel_1
+  properties: {}
+  type: ColumnPanel
 container:
-  properties: {html: ''}
+  properties: {html: '@theme:standard-page.html'}
   type: HtmlTemplate
-custom_component: false
-custom_component_container: false
 is_package: true
-properties: []
-toolbox_item: {title: DashboardForm}
