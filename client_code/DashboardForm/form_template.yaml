@@ -1,5 +1,26 @@
 components:
 - components:
+  - components:
+    - layout_properties: {}
+      name: label_total_entries
+      properties: {text: 'Total Entries: 0'}
+      type: Label
+    layout_properties: {grid_position: 'SBOSDT,QUBJAE'}
+    name: flow_panel_1
+    properties: {}
+    type: FlowPanel
+  - layout_properties: {grid_position: 'QYLFYM,VXHKDN'}
+    name: label_streak
+    properties: {text: 'Current Streak: 0 days'}
+    type: Label
+  - layout_properties: {grid_position: 'ATMPRW,DPGQEK'}
+    name: label_common_skin
+    properties: {text: 'Most Common Skin: N/A'}
+    type: Label
+  - layout_properties: {grid_position: 'IZXBBA,BFLGML'}
+    name: label_common_mood
+    properties: {text: 'Most Common Mood: N/A'}
+    type: Label
   - layout_properties: {grid_position: 'NVYLGH,RZALDY'}
     name: plot_skin
     properties: {}
